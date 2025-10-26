@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Begali</title>
+<style>
+body{font-family:Verdana,Arial,sans-serif;background:#f5f8fa;margin:20px}
+section{margin-bottom:35px;padding:15px;background:white;border-radius:12px;box-shadow:0 0 8px rgba(0,0,0,0.1)}
+button{padding:6px 14px;border:none;border-radius:5px;background:#34eb43;color:white;cursor:pointer;margin-top:6px}
+button:hover{background:#00ff40}
+.box{width:160px;height:160px;background:#b6b6b6;margin-top:10px;border-radius:10px}
+#taskList li.done{text-decoration:line-through;color:gray}
+#errorMsg{color:red;font-size:14px;margin-top:5px}
+</style>
+</head>
+<body>
+
+<h1>DOM & Events</h1>
+
+<section id="part1">
+<h2>Task 0 and 1</h2>
+<script>
+console.log("Begali, Group MT-2402")
+alert("LETS GOOO!")
+let fullName="Begali"
+let age=18
+let likesCoding=true
+console.log(fullName,age,likesCoding)
+let sum=age+5
+console.log("Age in 5 years:",sum)
+let greet="My name is "+fullName+" and I like playing videogames!"
+console.log(greet)
+</script>
+</section>
+
+<section id="part2">
+<h2>Task 2</h2>
+<p id="message">Click the button to see a surprise text.</p>
+<button id="textBtn">Change Text</button>
+</section>
+
+<section id="part3">
+<h2>Task 3</h2>
+<div id="styledBlock" style="width:220px;height:100px;background:#e1df8d;padding:8px">This is my block.</div>
+<button id="bgBtn">Change Color</button>
+<button id="sizeBtn">Change Font Size</button>
+</section>
+
+<section id="part4">
+<h2>Task 4</h2>
+<ul id="elements"><li>First Element</li></ul>
+<button id="addBtn">Add New</button>
+<button id="delBtn">Remove Last</button>
+</section>
+
+<section id="part5">
+<h2>Task 5</h2>
+<div id="hoverBox" class="box"></div>
+</section>
+
+<section id="part6">
+<h2>Task 6</h2>
+<input type="text" id="liveInput" placeholder="Start typing...">
+<p id="outputText"></p>
+</section>
+
+<section id="part7">
+<h2>Task 7</h2>
+<form id="loginForm">
+<input type="text" id="fname" placeholder="Name"><br>
+<input type="email" id="mail" placeholder="Email"><br>
+<input type="password" id="pass" placeholder="Password"><br>
+<button type="submit">Send</button>
+</form>
+<p id="errorMsg"></p>
+</section>
+
+<section id="part8">
+<h2>Task 8</h2>
+<input type="text" id="todoInput" placeholder="Enter task">
+<button id="addTodo">Add</button>
+<ul id="taskList"></ul>
+</section>
+
+<script>
+document.getElementById("textBtn").onclick=function(){
+document.getElementById("message").textContent="You did it! Text changed successfully!"
+}
+
+let block=document.getElementById("styledBlock")
+document.getElementById("bgBtn").onclick=function(){
+block.style.backgroundColor="#8fe0a7"
+}
+document.getElementById("sizeBtn").onclick=function(){
+block.style.fontSize="22px"
+}
+
+let ul=document.getElementById("elements")
+document.getElementById("addBtn").onclick=function(){
+let li=document.createElement("li")
+li.textContent="New Element "+(ul.children.length+1)
+ul.appendChild(li)
+}
+document.getElementById("delBtn").onclick=function(){
+if(ul.lastChild){ul.removeChild(ul.lastChild)}
+}
+
+let hoverBox=document.getElementById("hoverBox")
+hoverBox.addEventListener("mouseenter",()=>hoverBox.style.background="#ff5c5c")
+hoverBox.addEventListener("mouseleave",()=>hoverBox.style.background="#b6b6b6")
+
+let liveInput=document.getElementById("liveInput")
+let out=document.getElementById("outputText")
+liveInput.addEventListener("keyup",()=>out.textContent=liveInput.value)
+
+let form=document.getElementById("loginForm")
+form.addEventListener("submit",function(e){
+e.preventDefault()
+let n=document.getElementById("fname").value
+let m=document.getElementById("mail").value
+let p=document.getElementById("pass").value
+if(n===""||m===""||p===""){document.getElementById("errorMsg").textContent="Fill in all fields before sending."}
+else{document.getElementById("errorMsg").textContent="Form successfully submitted!"}
+})
+
+let todoInput=document.getElementById("todoInput")
+let addTodo=document.getElementById("addTodo")
+let taskList=document.getElementById("taskList")
+let myTasks=[]
+
+addTodo.onclick=function(){
+let t=todoInput.value.trim()
+if(t!==""){
+myTasks.push(t)
+let li=document.createElement("li")
+li.textContent=t
+let del=document.createElement("button")
+del.textContent="×"
+del.style.marginLeft="10px"
+del.onclick=()=>li.remove()
+li.onclick=()=>li.classList.toggle("done")
+li.appendChild(del)
+taskList.appendChild(li)
+todoInput.value=""
+}}
+</script>
+
+</body>
+</html>
